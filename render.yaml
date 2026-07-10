@@ -1,0 +1,21 @@
+# Blueprint Render - CondoRD
+# Dashboard: New > Blueprint > conectar repo > aplicar este archivo
+services:
+  - type: web
+    name: condord
+    runtime: node
+    region: ohio
+    plan: free
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: AUTH_URL
+        sync: false
